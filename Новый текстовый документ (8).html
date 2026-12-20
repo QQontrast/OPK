@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Аудит ОПК Урал — почему покупатель не может купить</title>
+<meta name="description" content="Диагностика сайта ОПК Урал по HTML-коду: 20 находок, путь покупателя, опечатки, чего не хватает и план лечения.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1310'/%3E%3Cpath d='M4 16h7l3-7 4 14 3-7h7' stroke='%237CF5B0' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B1310; --bg2:#0F1A15; --sur:#14211A; --sur2:#182B21;
+  --line:rgba(124,245,176,.14); --line2:rgba(124,245,176,.28);
+  --ink:#EAF4EC; --mut:#9DB8A6; --sage:#BECFBF;
+  --mint:#7CF5B0; --teal:#2E5B45; --red:#FF5D5D; --amber:#FFB454;
+  --blue:#5CB8FF; --mag:#E879F9; --sand:#E8DFC8; --paper:#F4F1E9;
+  --nav:64px; --rad:14px;
+  --disp:'Unbounded',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--mint);color:#0B1310}
+/* ---- скроллбары в палитре отчёта ---- */
+*{scrollbar-width:thin;scrollbar-color:#2E4A3C #0C1512}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:#0C1512}
+::-webkit-scrollbar-thumb{background:#2E4A3C;border-radius:6px;border:2px solid #0C1512}
+::-webkit-scrollbar-thumb:hover{background:var(--mint)}
+a{color:var(--mint)}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+section{scroll-margin-top:calc(var(--nav) + 22px);position:relative}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+/* ---- фон: сетка, аврора, зерно ---- */
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(124,245,176,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(124,245,176,.035) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%)}
+.aurora-wrap{position:fixed;inset:-20%;z-index:0;pointer-events:none;will-change:transform}
+.aur{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
+.aur.a1{width:52vw;height:52vw;left:-12vw;top:-8vw;background:radial-gradient(circle,rgba(46,91,69,.75),transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
+.aur.a2{width:44vw;height:44vw;right:-10vw;top:22vh;background:radial-gradient(circle,rgba(124,245,176,.16),transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
+.aur.a3{width:40vw;height:40vw;left:20vw;bottom:-18vw;background:radial-gradient(circle,rgba(255,180,84,.10),transparent 65%);animation:drift1 38s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(6vw,4vh) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-5vw,-5vh) scale(.92)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--mint),var(--amber),var(--red));box-shadow:0 0 12px rgba(124,245,176,.6)}
+/* ---- навигация ---- */
+header.nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:50;display:flex;align-items:center;
+  background:rgba(11,19,16,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;padding:0 24px;width:100%;display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--disp);font-weight:700;font-size:13px;letter-spacing:.06em;white-space:nowrap}
+.logo svg{flex:none}
+.logo em{color:var(--mint);font-style:normal}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{color:var(--mut);text-decoration:none;font-size:13.5px;font-weight:700;padding:8px 11px;border-radius:9px;position:relative;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--ink);background:rgba(124,245,176,.07)}
+.nav-links a.act{color:var(--mint)}
+.nav-links a.act::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;background:var(--mint);border-radius:2px;box-shadow:0 0 8px var(--mint)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--mint);color:#08120C;border:none;font-weight:800;font-size:14.5px;padding:12px 20px;border-radius:11px;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s;box-shadow:0 4px 22px rgba(124,245,176,.25)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,245,176,.4);background:#93FFC3}
+.btn:active{transform:scale(.97)}
+.btn.sm{padding:9px 15px;font-size:13px;border-radius:9px}
+.btn-ghost{background:transparent;color:var(--sage);border:1px solid var(--line2);box-shadow:none}
+.btn-ghost:hover{background:rgba(124,245,176,.08);color:var(--mint);box-shadow:none}
+.btn-amber{background:var(--amber);color:#241503;box-shadow:0 4px 22px rgba(255,180,84,.25)}
+.btn-amber:hover{background:#FFC678;box-shadow:0 8px 30px rgba(255,180,84,.4)}
+#burger{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:9px;width:42px;height:42px;align-items:center;justify-content:center;color:var(--mint)}
+#mpanel{position:fixed;top:var(--nav);left:0;right:0;z-index:49;background:rgba(11,19,16,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line2);padding:14px 24px 20px;display:none;flex-direction:column;gap:4px}
+#mpanel.open{display:flex}
+#mpanel a{color:var(--sage);text-decoration:none;font-weight:700;padding:12px 10px;border-radius:9px;font-size:16px}
+#mpanel a.act{color:var(--mint);background:rgba(124,245,176,.08)}
+/* ---- типографика секций ---- */
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--mint);text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.kick::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,var(--mint),transparent)}
+h1{font-family:var(--disp);font-weight:900;font-size:clamp(30px,4.6vw,56px);line-height:1.12;letter-spacing:-.01em}
+h2{font-family:var(--disp);font-weight:700;font-size:clamp(23px,3vw,36px);line-height:1.2;margin-bottom:14px}
+.lede{color:var(--mut);font-size:17px;max-width:640px}
+.lede b,.txt b{color:var(--sage)}
+.sec{padding:96px 0}
+.sec-tint{position:absolute;inset:0;pointer-events:none;z-index:0}
+/* ---- появление ---- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.on{opacity:1;transform:none}
+/* ---- hero ---- */
+.hero{padding:calc(var(--nav) + 72px) 0 40px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center}
+.hero h1 span{color:var(--mint);text-shadow:0 0 34px rgba(124,245,176,.45)}
+.hero .lede{margin:22px 0 30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-meta{margin-top:26px;font-family:var(--mono);font-size:12px;color:var(--mut);display:flex;gap:18px;flex-wrap:wrap}
+.hero-meta i{font-style:normal;color:var(--amber)}
+.diag{background:linear-gradient(160deg,var(--sur2),var(--sur));border:1px solid var(--line2);border-radius:20px;padding:26px 26px 22px;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(124,245,176,.12);transition:transform .25s ease;will-change:transform}
+.diag::before{content:"";position:absolute;left:0;right:0;height:70px;top:-70px;background:linear-gradient(180deg,transparent,rgba(124,245,176,.09),transparent);animation:scan 4.5s linear infinite}
+@keyframes scan{to{transform:translateY(calc(100% + 480px))}}
+.diag-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mut);margin-bottom:14px}
+.diag-top .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.6s infinite;margin-right:7px;vertical-align:1px}
+@keyframes blink{50%{opacity:.35}}
+.ecg{width:100%;height:86px;display:block}
+.ecg path{stroke:var(--mint);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(124,245,176,.8));stroke-dasharray:1300;stroke-dashoffset:1300;animation:ecg 4.2s linear infinite}
+@keyframes ecg{60%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.ecg-cap{font-family:var(--mono);font-size:11px;color:var(--mut);text-align:right;margin-top:2px}
+.score-row{display:flex;align-items:center;gap:22px;margin:18px 0 14px}
+.ring{position:relative;width:132px;height:132px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .tr{stroke:#22392D;stroke-width:10;fill:none}
+.ring .pr{stroke:url(#scoreGrad);stroke-width:10;fill:none;stroke-linecap:round;stroke-dasharray:377;stroke-dashoffset:377;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+.ring.on .pr{stroke-dashoffset:301.6}
+.ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-num b{font-family:var(--disp);font-size:34px;font-weight:900;color:var(--red)}
+.ring-num i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--mut)}
+.score-txt b{display:block;font-family:var(--disp);font-size:15px;color:var(--sand);margin-bottom:6px}
+.score-txt p{font-size:13.5px;color:var(--mut)}
+.diag-rows{border-top:1px dashed var(--line2);padding-top:14px;display:grid;gap:7px;font-size:13.5px}
+.diag-rows div{display:flex;justify-content:space-between;gap:12px}
+.diag-rows span{color:var(--mut)}
+.diag-rows b{color:var(--sage);font-weight:700;text-align:right}
+.stamp{position:absolute;right:18px;top:52px;transform:rotate(7deg);font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--amber);border:2px solid var(--amber);border-radius:8px;padding:5px 10px;opacity:.9;background:rgba(255,180,84,.07)}
+/* статистика */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.stat{background:var(--sur);border:1px solid var(--line);border-radius:var(--rad);padding:20px 20px 16px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.stat:hover{border-color:var(--line2);transform:translateY(-3px)}
+.stat::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--red))}
+.stat b{font-family:var(--disp);font-weight:900;font-size:clamp(26px,2.6vw,36px);color:var(--c,var(--red));display:block;line-height:1.1}
+.stat span{font-size:13px;color:var(--mut);display:block;margin-top:6px}
+/* ---- вердикт ---- */
+.verdict-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;margin-top:36px}
+.radar-box{background:var(--sur);border:1px solid var(--line);border-radius:20px;padding:24px;position:relative}
+.radar-box svg{width:100%;height:auto;display:block}
+.radar-leg{display:flex;gap:20px;justify-content:center;margin-top:8px;font-size:12.5px;color:var(--mut);flex-wrap:wrap}
+.radar-leg i{font-style:normal;display:inline-block;width:22px;height:0;border-top:3px solid var(--mint);vertical-align:3px;margin-right:7px;border-radius:2px}
+.radar-leg .dash i{border-top-style:dashed;border-color:var(--sage)}
+.bars{display:grid;gap:13px;margin:22px 0 26px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 52px;align-items:center;gap:14px;font-size:14px}
+.bar-row .nm{color:var(--sage);font-weight:700}
+.bar-track{height:12px;background:#1B2C22;border-radius:7px;overflow:hidden;border:1px solid rgba(124,245,176,.08)}
+.bar-fill{height:100%;width:0;border-radius:7px;background:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 60%,transparent);transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.bars.on .bar-fill{width:var(--w)}
+.bar-row .vl{font-family:var(--mono);font-size:13px;color:var(--c);text-align:right;font-weight:700}
+.vlist{display:grid;gap:12px}
+.vlist li{list-style:none;display:flex;gap:12px;font-size:15px;color:var(--mut)}
+.vlist li::before{content:"✕";color:var(--red);font-weight:800;flex:none}
+.vlist li b{color:var(--sage)}
+/* ---- путь покупателя ---- */
+.journey-grid{display:grid;grid-template-columns:330px 1fr;gap:26px;margin-top:36px;align-items:start}
+.j-list{display:grid;gap:9px}
+.j-item{display:flex;align-items:center;gap:13px;text-align:left;background:var(--sur);border:1px solid var(--line);color:var(--sage);border-radius:12px;padding:14px 16px;font-size:14.5px;font-weight:700;transition:border-color .2s,background .2s,transform .2s;width:100%}
+.j-item:hover{border-color:var(--line2);transform:translateX(4px)}
+.j-item.act{background:linear-gradient(120deg,rgba(255,93,93,.12),var(--sur2));border-color:rgba(255,93,93,.5);color:var(--ink)}
+.j-item .n{font-family:var(--mono);font-size:11px;color:var(--mut);width:22px;flex:none}
+.j-item.act .n{color:var(--red)}
+.j-item .st{margin-left:auto;flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:rgba(255,93,93,.15);color:var(--red);border:1px solid rgba(255,93,93,.4)}
+.j-item .st.part{background:rgba(255,180,84,.13);color:var(--amber);border-color:rgba(255,180,84,.4)}
+.j-progress{margin-top:14px;background:var(--sur);border:1px dashed var(--line2);border-radius:12px;padding:13px 16px;font-size:13px;color:var(--mut)}
+.j-progress b{color:var(--red);font-family:var(--mono)}
+.j-detail{background:var(--sur);border:1px solid var(--line2);border-radius:18px;padding:30px;position:relative;overflow:hidden;min-height:480px}
+.j-detail::before{content:"";position:absolute;left:0;right:0;height:56px;top:-56px;background:linear-gradient(180deg,transparent,rgba(92,184,255,.07),transparent);animation:scan 5s linear infinite}
+.j-step{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;color:var(--blue);margin-bottom:14px}
+.j-q{font-family:var(--disp);font-size:clamp(18px,2vw,24px);font-weight:700;line-height:1.35;margin-bottom:18px;padding-right:120px}
+.j-found{color:var(--mut);font-size:15px;margin-bottom:18px}
+.j-found b{color:var(--sage)}
+.ev-wrap{background:#0A120E;border:1px solid rgba(124,245,176,.12);border-left:3px solid var(--sev,var(--red));border-radius:11px;overflow:hidden;margin-bottom:18px}
+.ev-top{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid rgba(124,245,176,.09);font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--mut)}
+.copy-btn{background:rgba(124,245,176,.09);border:1px solid var(--line2);color:var(--mint);font-family:var(--mono);font-size:11px;padding:4px 11px;border-radius:7px;transition:background .2s}
+.copy-btn:hover{background:rgba(124,245,176,.2)}
+.ev-wrap pre{padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.65;color:#A9E8C3;white-space:pre-wrap;word-break:break-word}
+.j-verdict{display:inline-block;font-family:var(--disp);font-weight:700;font-size:13px;letter-spacing:.1em;color:var(--red);border:2px solid var(--red);padding:7px 14px;border-radius:9px;transform:rotate(-2deg);background:rgba(255,93,93,.08);margin-bottom:18px;box-shadow:0 0 24px rgba(255,93,93,.15)}
+.j-verdict.part{color:var(--amber);border-color:var(--amber);background:rgba(255,180,84,.08);box-shadow:0 0 24px rgba(255,180,84,.15)}
+.j-need{background:rgba(124,245,176,.06);border:1px solid var(--line2);border-radius:12px;padding:15px 18px;font-size:14.5px;color:var(--sage)}
+.j-need b{color:var(--mint)}
+.j-nav{display:flex;justify-content:space-between;margin-top:22px;gap:12px}
+.j-stamp{position:absolute;top:26px;right:26px;font-family:var(--mono);font-size:10px;color:var(--mut);letter-spacing:.14em;text-align:right}
+/* ---- находки ---- */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:30px 0 8px}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;background:var(--sur);border:1px solid var(--line2);color:var(--ink);border-radius:11px;padding:12px 16px 12px 42px;font-family:inherit;font-size:14.5px;transition:border-color .2s,box-shadow .2s}
+.search input::placeholder{color:#5F7A69}
+.search input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(124,245,176,.15)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut)}
+select.sort{background:var(--sur);border:1px solid var(--line2);color:var(--sage);border-radius:11px;padding:12px 14px;font-family:inherit;font-size:13.5px;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--sur);border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:8px 15px;font-size:13px;font-weight:700;transition:all .2s}
+.chip i{font-style:normal;width:8px;height:8px;border-radius:50%;background:var(--c,var(--sage));box-shadow:0 0 8px var(--c,var(--sage))}
+.chip small{font-family:var(--mono);font-size:10.5px;opacity:.75}
+.chip:hover{border-color:var(--line2);color:var(--sage)}
+.chip.act{background:rgba(124,245,176,.1);border-color:var(--mint);color:var(--mint)}
+.f-meta{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;color:var(--mut);margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.link-btn{background:none;border:none;color:var(--mint);font-family:var(--mono);font-size:12px;text-decoration:underline dotted;padding:4px}
+.f-list{display:grid;gap:13px}
+.f-card{background:var(--sur);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;position:relative;transition:border-color .25s,box-shadow .25s}
+.f-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sev)}
+.f-card:hover{border-color:var(--line2)}
+.f-card.open{border-color:color-mix(in srgb,var(--sev) 45%,transparent);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.f-head{display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;color:var(--ink);text-align:left;padding:17px 20px 13px 24px;flex-wrap:wrap}
+.f-sev{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sev);border:1px solid color-mix(in srgb,var(--sev) 55%,transparent);background:color-mix(in srgb,var(--sev) 10%,transparent);padding:4px 9px;border-radius:6px;flex:none}
+.f-cat{font-family:var(--mono);font-size:10.5px;color:var(--c);flex:none;display:inline-flex;align-items:center;gap:6px}
+.f-cat::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 7px var(--c)}
+.f-head h3{font-size:16.5px;font-weight:800;flex:1;min-width:200px;line-height:1.35}
+.f-chev{flex:none;color:var(--mut);transition:transform .3s}
+.f-card.open .f-chev{transform:rotate(180deg);color:var(--mint)}
+.f-impact{padding:0 20px 16px 24px;color:var(--mut);font-size:14.5px;max-width:900px}
+.f-impact b{color:var(--sage)}
+.acc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.f-card.open .acc{grid-template-rows:1fr}
+.acc-in{overflow:hidden}
+.acc-pad{padding:0 20px 20px 24px}
+.f-fix{background:rgba(124,245,176,.06);border:1px solid var(--line2);border-radius:11px;padding:13px 16px;font-size:14px;color:var(--sage)}
+.f-fix b{color:var(--mint)}
+.empty{background:var(--sur);border:1px dashed var(--line2);border-radius:var(--rad);padding:44px;text-align:center;color:var(--mut)}
+/* ---- опечатки ---- */
+.typo-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:26px 0 24px}
+.switch{display:inline-flex;align-items:center;gap:11px;background:var(--sur);border:1px solid var(--line2);border-radius:99px;padding:9px 16px;color:var(--sage);font-weight:700;font-size:14px}
+.switch .tr{width:44px;height:24px;border-radius:99px;background:#22392D;position:relative;transition:background .25s;flex:none}
+.switch .tr::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--sage);transition:transform .25s,background .25s}
+.switch[aria-pressed="true"] .tr{background:var(--mint)}
+.switch[aria-pressed="true"] .tr::after{transform:translateX(20px);background:#08120C}
+.typo-count{font-family:var(--mono);font-size:12.5px;color:var(--mut)}
+.typo-count b{color:var(--mint)}
+.typo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:13px}
+.typo{background:var(--sur);border:1px solid var(--line);border-radius:13px;padding:17px 19px;text-align:left;color:var(--ink);transition:border-color .25s,transform .2s;position:relative;overflow:hidden}
+.typo:hover{border-color:var(--line2);transform:translateY(-3px)}
+.typo .kind{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:9px;display:block}
+.typo .bad{font-size:15.5px;font-weight:700;color:var(--red);text-decoration:line-through wavy rgba(255,93,93,.6);display:block;transition:opacity .3s}
+.typo .good{font-size:15.5px;font-weight:800;color:var(--mint);display:block;max-height:0;opacity:0;overflow:hidden;transition:max-height .35s,opacity .35s,margin .35s}
+.typo.fixed{border-color:rgba(124,245,176,.4);background:linear-gradient(140deg,rgba(124,245,176,.07),var(--sur))}
+.typo.fixed .bad{opacity:.4;font-size:12.5px}
+.typo.fixed .good{max-height:60px;opacity:1;margin-top:5px}
+.typo .ctx{font-size:11.5px;color:#5F7A69;margin-top:9px;display:block;font-family:var(--mono)}
+.typo .tick{position:absolute;right:14px;top:14px;color:var(--mint);opacity:0;transform:scale(.5);transition:all .3s}
+.typo.fixed .tick{opacity:1;transform:scale(1)}
+/* ---- план / чего не хватает ---- */
+.plan-grid{display:grid;grid-template-columns:1fr 330px;gap:30px;margin-top:34px;align-items:start}
+.p-group{margin-bottom:26px}
+.p-group h3{font-family:var(--disp);font-size:15px;font-weight:700;color:var(--c);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.p-group h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 40%,transparent),transparent)}
+.p-items{display:grid;gap:8px}
+.p-item{display:flex;align-items:center;gap:13px;background:var(--sur);border:1px solid var(--line);border-radius:11px;padding:12px 15px;cursor:pointer;transition:border-color .2s,background .2s;user-select:none}
+.p-item:hover{border-color:var(--line2)}
+.p-item input{position:absolute;opacity:0;pointer-events:none}
+.p-item .box{flex:none;width:21px;height:21px;border-radius:6px;border:2px solid #33503F;display:flex;align-items:center;justify-content:center;color:#08120C;transition:all .2s;font-size:13px;font-weight:900}
+.p-item:has(input:checked){border-color:rgba(124,245,176,.45);background:linear-gradient(120deg,rgba(124,245,176,.08),var(--sur))}
+.p-item:has(input:checked) .box{background:var(--mint);border-color:var(--mint);box-shadow:0 0 12px rgba(124,245,176,.4)}
+.p-item:has(input:focus-visible){outline:2px solid var(--mint);outline-offset:2px}
+.p-item .lb{flex:1;font-size:14px;font-weight:700;color:var(--sage)}
+.p-item:has(input:checked) .lb{color:var(--ink)}
+.p-tag{font-family:var(--mono);font-size:10px;font-weight:700;padding:3px 8px;border-radius:5px;flex:none}
+.p-tag.P1{color:var(--red);border:1px solid rgba(255,93,93,.45);background:rgba(255,93,93,.08)}
+.p-tag.P2{color:var(--amber);border:1px solid rgba(255,180,84,.45);background:rgba(255,180,84,.08)}
+.p-tag.P3{color:var(--blue);border:1px solid rgba(92,184,255,.45);background:rgba(92,184,255,.08)}
+.p-h{font-family:var(--mono);font-size:11px;color:var(--mut);flex:none;width:42px;text-align:right}
+.p-summary{position:sticky;top:calc(var(--nav) + 20px);background:linear-gradient(165deg,var(--sur2),var(--sur));border:1px solid var(--line2);border-radius:18px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.p-summary h3{font-family:var(--disp);font-size:15px;margin-bottom:16px;color:var(--sand)}
+.ps-rows{display:grid;gap:10px;margin-bottom:16px}
+.ps-rows div{display:flex;justify-content:space-between;font-size:14px}
+.ps-rows span{color:var(--mut)}
+.ps-rows b{font-family:var(--mono);color:var(--mint);font-size:15px}
+.ps-rows b.warn{color:var(--amber)}
+.ps-cover{margin:6px 0 18px}
+.ps-cover .cap{display:flex;justify-content:space-between;font-size:11.5px;font-family:var(--mono);color:var(--mut);margin-bottom:6px}
+.ps-cover .cap b{color:var(--red)}
+.ps-track{height:9px;background:#1B2C22;border-radius:6px;overflow:hidden}
+.ps-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--amber),var(--mint));border-radius:6px;transition:width .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 10px rgba(124,245,176,.4)}
+.ps-btns{display:grid;gap:8px}
+.ps-btns .row{display:flex;gap:8px}
+.ps-btns .row .btn{flex:1;justify-content:center}
+.ps-note{font-size:11.5px;color:#5F7A69;margin-top:14px;line-height:1.5}
+/* ---- roadmap ---- */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;position:relative}
+.road::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:2px;background:linear-gradient(90deg,var(--red),var(--amber),var(--mint));opacity:.4;z-index:0}
+.phase{background:var(--sur);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;z-index:1;transition:transform .25s,border-color .25s}
+.phase:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--c) 50%,transparent)}
+.phase .num{width:44px;height:44px;border-radius:50%;background:var(--bg);border:2px solid var(--c);color:var(--c);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:900;font-size:17px;margin-bottom:16px;box-shadow:0 0 20px color-mix(in srgb,var(--c) 30%,transparent)}
+.phase h3{font-family:var(--disp);font-size:17px;margin-bottom:4px}
+.phase .dur{font-family:var(--mono);font-size:11.5px;color:var(--c);letter-spacing:.1em;margin-bottom:14px;display:block}
+.phase ul{list-style:none;display:grid;gap:8px;margin-bottom:16px}
+.phase li{font-size:13.5px;color:var(--mut);display:flex;gap:9px}
+.phase li::before{content:"▸";color:var(--c);flex:none}
+.phase .kpi{border-top:1px dashed var(--line2);padding-top:13px;font-size:12.5px;color:var(--sage)}
+.phase .kpi b{color:var(--c)}
+/* ---- плюсы и методология ---- */
+.good-strip{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.good-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(124,245,176,.06);border:1px solid var(--line2);color:var(--sage);border-radius:99px;padding:8px 15px;font-size:13px;font-weight:700}
+.good-chip::before{content:"✓";color:var(--mint);font-weight:900}
+.method{margin-top:44px;background:var(--sur);border:1px dashed var(--line2);border-radius:14px;padding:20px 24px;font-family:var(--mono);font-size:12px;line-height:1.8;color:var(--mut)}
+.method b{color:var(--sage)}
+footer{border-top:1px solid var(--line);padding:36px 0 44px;margin-top:40px;position:relative;z-index:2}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}
+.foot a{color:var(--sage);text-decoration:none;font-weight:700}
+.foot a:hover{color:var(--mint)}
+/* ---- тосты ---- */
+#toasts{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.toast{background:rgba(244,241,233,.94);color:#17251D;font-weight:800;font-size:13.5px;padding:13px 18px;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45);border-left:4px solid var(--mint);display:flex;gap:10px;align-items:center;animation:tin .35s cubic-bezier(.2,.7,.2,1);max-width:320px}
+.toast.out{animation:tout .3s forwards}
+@keyframes tin{from{opacity:0;transform:translateX(30px)}}
+@keyframes tout{to{opacity:0;transform:translateX(30px)}}
+/* ---- адаптив ---- */
+@media (max-width:1020px){
+  .hero-grid,.verdict-grid{grid-template-columns:1fr;gap:36px}
+  .journey-grid{grid-template-columns:1fr}
+  .j-list{display:flex;overflow-x:auto;padding-bottom:8px}
+  .j-item{flex:none;width:auto;white-space:nowrap}
+  .j-item:hover{transform:none}
+  .j-progress{display:none}
+  .plan-grid{grid-template-columns:1fr}
+  .p-summary{position:static}
+  .road{grid-template-columns:1fr}
+  .road::before{display:none}
+  .nav-links{display:none}
+  #burger{display:flex}
+  .nav-cta{display:none}
+}
+@media (max-width:640px){
+  .stats{grid-template-columns:1fr 1fr}
+  .sec{padding:64px 0}
+  .j-detail{padding:22px 18px}
+  .j-q{padding-right:0}
+  .j-stamp{display:none}
+  .f-head h3{min-width:150px;font-size:15px}
+  .bar-row{grid-template-columns:96px 1fr 46px;font-size:12.5px}
+  .hero{padding-top:calc(var(--nav) + 44px)}
+  .stamp{top:44px;font-size:9px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="aurora-wrap" id="auroraWrap" aria-hidden="true"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="Аудит ОПК Урал — наверх">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14211A" stroke="#7CF5B0" stroke-opacity=".4"/><path d="M4 16h7l3-7 4 14 3-7h7" stroke="#7CF5B0" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      АУДИТ<em>//</em>ОПК&nbsp;УРАЛ
+    </a>
+    <nav class="nav-links" aria-label="Разделы отчёта">
+      <a href="#verdict" data-spy="verdict">Вердикт</a>
+      <a href="#journey" data-spy="journey">Путь покупателя</a>
+      <a href="#findings" data-spy="findings">Находки</a>
+      <a href="#typos" data-spy="typos">Опечатки</a>
+      <a href="#plan" data-spy="plan">Чего не хватает</a>
+      <a href="#roadmap" data-spy="roadmap">Лечение</a>
+    </nav>
+    <button class="btn sm nav-cta" id="dlReport" type="button">↓ Скачать отчёт</button>
+    <button id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+<nav id="mpanel" aria-label="Мобильное меню">
+  <a href="#verdict" data-spy="verdict">Вердикт</a>
+  <a href="#journey" data-spy="journey">Путь покупателя</a>
+  <a href="#findings" data-spy="findings">Находки · 20</a>
+  <a href="#typos" data-spy="typos">Опечатки · 10</a>
+  <a href="#plan" data-spy="plan">Чего не хватает · 30</a>
+  <a href="#roadmap" data-spy="roadmap">План лечения</a>
+  <button class="btn" id="dlReportM" type="button" style="margin-top:8px">↓ Скачать отчёт .md</button>
+</nav>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="kick rv">Диагностика по HTML-коду · 20.12.2026</div>
+        <h1 class="rv" style="--d:.08s">Сайт, на котором<br><span>нельзя купить.</span><br>И даже спросить.</h1>
+        <p class="lede rv" style="--d:.16s">«ОПК Урал» заявляет <b>30+ филиалов</b>, международного партнёра и 9 групп товаров. Но покупатель, пришедший на сайт, не может сделать <b>ни одного шага к покупке</b>: нет цен, нет заказа, нет телефона. Мы просканировали разметку — вот диагноз, с доказательствами из кода.</p>
+        <div class="hero-cta rv" style="--d:.24s">
+          <a class="btn" href="#journey">Пройти путь покупателя →</a>
+          <a class="btn btn-ghost" href="#findings">20 находок по коду</a>
+        </div>
+        <div class="hero-meta rv" style="--d:.32s">
+          <span>ОБЪЕКТ: лендинг на LPmotor</span><span>МЕТОД: статический анализ разметки</span><span><i>0 форм · 0 контактов · 0 цен</i></span>
+        </div>
+      </div>
+      <div class="diag rv" style="--d:.2s" id="diagCard">
+        <div class="diag-top"><span><span class="dot"></span>КАРТА ПАЦИЕНТА · opk-ural</span><span>SCAN #2575697</span></div>
+        <div class="stamp">НЕ ПРОДАЁТ</div>
+        <svg class="ecg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 60 H150 L165 60 L175 40 L185 80 L195 60 H330 L342 60 L350 47 L358 73 L366 60 H600"/>
+        </svg>
+        <div class="ecg-cap">пульс покупательских задач — 0 из 6</div>
+        <div class="score-row">
+          <div class="ring" id="scoreRing">
+            <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+              <defs><linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5D5D"/><stop offset="1" stop-color="#FFB454"/></linearGradient></defs>
+              <circle class="tr" cx="66" cy="66" r="60"/><circle class="pr" cx="66" cy="66" r="60"/>
+            </svg>
+            <div class="ring-num"><b><span id="scoreNum" data-count="20">0</span></b><i>ИЗ 100</i></div>
+          </div>
+          <div class="score-txt">
+            <b>Индекс покупательской пригодности</b>
+            <p>Средняя оценка по 6 осям: конверсия, доверие, контент, SEO, доступность, техника.</p>
+          </div>
+        </div>
+        <div class="diag-rows">
+          <div><span>Диагноз</span><b>витрина без кассы и без двери</b></div>
+          <div><span>Симптомы</span><b>0 цен · 0 каналов связи · 0 форм</b></div>
+          <div><span>Осложнения</span><b>мед. обещания без дисклеймеров</b></div>
+          <div><span>Прогноз</span><b>лечится за 2–3 недели</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat rv" style="--c:var(--red);--d:.05s"><b>0</b><span>цен на все 9 групп товаров — от пасты до пылесосов</span></div>
+      <div class="stat rv" style="--c:var(--amber);--d:.12s"><b>0</b><span>способов связаться: ни телефона, ни почты, ни мессенджеров</span></div>
+      <div class="stat rv" style="--c:var(--blue);--d:.19s"><b>0/6</b><span>задач покупателя выполнимы на сайте</span></div>
+      <div class="stat rv" style="--c:var(--mag);--d:.26s"><b><span data-count="100">0</span>%</b><span>изображений в дампе с пустым alt="" — включая сертификаты</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ВЕРДИКТ ================= -->
+<section class="sec" id="verdict">
+  <div class="sec-tint" style="background:radial-gradient(ellipse 60% 50% at 80% 20%,rgba(46,91,69,.28),transparent 70%)" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="kick rv">01 / Вердикт</div>
+    <h2 class="rv">Это презентация для рекрутинга,<br>а не сайт компании, которая продаёт</h2>
+    <p class="lede txt rv" style="--d:.08s">Вся структура — «миссия», «корпоративная культура», карьерная лестница из пяти ступеней, «рассматриваем кандидатов без опыта». Покупателю тут не оставлено ни одного действия. <b>И даже рекрутинг обрывается</b>: вакансии без условий и без анкеты отклика.</p>
+    <div class="verdict-grid">
+      <div class="radar-box rv">
+        <svg id="radar" viewBox="0 0 340 320" role="img" aria-label="Радар оценок: конверсия 0 из 10, доверие 2, контент 3, SEO 2, доступность 1, техника 4. Пунктиром — норма 8 из 10."></svg>
+        <div class="radar-leg"><span><i></i>ОПК Урал сейчас</span><span class="dash"><i></i>здоровый сайт (8/10)</span></div>
+      </div>
+      <div>
+        <div class="bars rv" id="bars"></div>
+        <ul class="vlist">
+          <li class="rv" style="--d:.05s"><span><b>Покупатель не может купить.</b> Нет каталога, цен, корзины, заявки — сайт заканчивается тупиком.</span></li>
+          <li class="rv" style="--d:.12s"><span><b>Покупатель не может доверять.</b> Нет реквизитов, адресов, проверяемых сертификатов; есть медицинские обещания без доказательств.</span></li>
+          <li class="rv" style="--d:.19s"><span><b>Покупателя не находят поисковики.</b> Меню — div'ы без ссылок, заголовки — жирные span'ы, у всех картинок пустой alt.</span></li>
+          <li class="rv" style="--d:.26s"><span><b>Похоже на сетевую модель</b> (лестница «филиальной сети», генеральный партнёр, найм «без опыта») — но прямо это не сказано, и розница смешана с рекрутингом.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ПУТЬ ПОКУПАТЕЛЯ ================= -->
+<section class="sec" id="journey">
+  <div class="sec-tint" style="background:radial-gradient(ellipse 55% 45% at 15% 30%,rgba(92,184,255,.07),transparent 70%)" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="kick rv">02 / Путь покупателя</div>
+    <h2 class="rv">Шесть задач. Ни одной двери.</h2>
+    <p class="lede rv" style="--d:.08s">Мы прошли сайт так, как его проходит человек, готовый отдать деньги. Каждый шаг — с доказательством из разметки.</p>
+    <div class="journey-grid">
+      <div>
+        <div class="j-list rv" id="jList" role="tablist" aria-label="Задачи покупателя"></div>
+        <div class="j-progress rv" style="--d:.1s">Выполнимо полностью: <b>0 из 6</b> · единственная внешняя ссылка на всём сайте — реклама конструктора LPmotor.</div>
+      </div>
+      <div class="j-detail rv" style="--d:.15s" id="jDetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= НАХОДКИ ================= -->
+<section class="sec" id="findings">
+  <div class="wrap">
+    <div class="kick rv">03 / Находки по коду</div>
+    <h2 class="rv">20 проблем — каждая с доказательством</h2>
+    <p class="lede rv" style="--d:.08s">Фильтруйте по разделу, ищите по тексту, раскрывайте карточку — внутри фрагмент реального кода и конкретное исправление.</p>
+    <div class="toolbar rv" style="--d:.12s">
+      <div class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="fSearch" placeholder="Поиск: «цена», «alt», «FDA», «спойлер»…" aria-label="Поиск по находкам">
+      </div>
+      <select class="sort" id="fSort" aria-label="Сортировка находок">
+        <option value="sev">Сначала критичные</option>
+        <option value="soft">Сначала мягкие</option>
+        <option value="cat">По разделам</option>
+      </select>
+    </div>
+    <div class="chips rv" style="--d:.16s" id="fChips"></div>
+    <div class="f-meta rv" style="--d:.2s"><span id="fCount"></span><button class="link-btn" id="fExpand" type="button">Раскрыть все доказательства</button></div>
+    <div class="f-list" id="fList"></div>
+  </div>
+</section>
+
+<!-- ================= ОПЕЧАТКИ ================= -->
+<section class="sec" id="typos">
+  <div class="sec-tint" style="background:radial-gradient(ellipse 55% 45% at 85% 60%,rgba(255,180,84,.07),transparent 70%)" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="kick rv">04 / Текст под лупой</div>
+    <h2 class="rv">«Кррошки», «гемоглабин» и «14 лет», которым уже 17</h2>
+    <p class="lede txt rv" style="--d:.08s">Компания продаёт здоровье и «высокое качество» — а текст не прошёл даже проверку орфографии. Для покупателя это прямой сигнал: <b>если не вычитали текст, что ещё не проверили?</b> Нажмите на карточку или включите исправления.</p>
+    <div class="typo-head rv" style="--d:.12s">
+      <button class="switch" id="typoAll" type="button" aria-pressed="false"><span class="tr" aria-hidden="true"></span>Исправить всё</button>
+      <span class="typo-count">исправлено: <b id="typoCount">0</b> / 10</span>
+    </div>
+    <div class="typo-grid" id="typoGrid"></div>
+  </div>
+</section>
+
+<!-- ================= ЧЕГО НЕ ХВАТАЕТ ================= -->
+<section class="sec" id="plan">
+  <div class="wrap">
+    <div class="kick rv">05 / Чего не хватает</div>
+    <h2 class="rv">30 отсутствующих элементов — соберите план ремонта</h2>
+    <p class="lede rv" style="--d:.08s">Отмечайте, что внедрять: смета часов и срок пересчитываются сразу. По умолчанию выбран минимум запуска (P1) — то, без чего сайт не имеет права называться продающим. Готовый план скачивается в Markdown.</p>
+    <div class="plan-grid">
+      <div id="pGroups" class="rv" style="--d:.12s"></div>
+      <aside class="p-summary rv" style="--d:.2s" aria-label="Смета выбранного плана">
+        <h3>Смета ремонта</h3>
+        <div class="ps-rows">
+          <div><span>Выбрано позиций</span><b id="psCount">0</b></div>
+          <div><span>Из них критичных (P1)</span><b class="warn" id="psP1">0</b></div>
+          <div><span>Оценка трудозатрат</span><b id="psHours">0 ч</b></div>
+          <div><span>Срок (1 специалист)</span><b id="psDays">0 дней</b></div>
+        </div>
+        <div class="ps-cover">
+          <div class="cap"><span>закрыто критичного</span><b id="psCoverTxt">0%</b></div>
+          <div class="ps-track"><div class="ps-fill" id="psCover" style="width:0%"></div></div>
+        </div>
+        <div class="ps-btns">
+          <div class="row">
+            <button class="btn sm btn-ghost" id="psMin" type="button">Минимум P1</button>
+            <button class="btn sm btn-ghost" id="psAll" type="button">Всё</button>
+            <button class="btn sm btn-ghost" id="psReset" type="button">Сброс</button>
+          </div>
+          <button class="btn btn-amber" id="psExport" type="button">↓ Скачать план .md</button>
+        </div>
+        <p class="ps-note">Часы — ориентир для одного фронтенд/контент-специалиста на текущем конструкторе. P1 — блокирует продажи и доверие, P2 — рост и качество, P3 — гигиена.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЛЕЧЕНИЕ ================= -->
+<section class="sec" id="roadmap">
+  <div class="sec-tint" style="background:radial-gradient(ellipse 60% 50% at 50% 100%,rgba(124,245,176,.06),transparent 70%)" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="kick rv">06 / План лечения</div>
+    <h2 class="rv">Три этапа: от «не продаёт» до «продаёт и растёт»</h2>
+    <div class="road">
+      <div class="phase rv" style="--c:var(--red);--d:.05s">
+        <div class="num">1</div><h3>Скорая помощь</h3><span class="dur">НЕДЕЛЯ 1 · ≈ 20 Ч</span>
+        <ul><li>Телефон и мессенджеры в шапке</li><li>Форма заявки + кнопка «Заказать»</li><li>Цены или прайс на все товары</li><li>Реквизиты, адрес, дисклеймеры БАД</li><li>Убрать «абсолютно точен» и мед. обещания</li></ul>
+        <div class="kpi">Цель: <b>первая заявка с сайта</b>. Канал связи существует — бизнес снова достижим.</div>
+      </div>
+      <div class="phase rv" style="--c:var(--amber);--d:.15s">
+        <div class="num">2</div><h3>Терапия</h3><span class="dur">НЕДЕЛИ 2–3 · ≈ 60 Ч</span>
+        <ul><li>Каталог: карточки, составы, фото, объёмы</li><li>Филиалы: список + карта</li><li>Проверяемые сертификаты и отзывы с датами</li><li>Вакансии с условиями и анкетой</li><li>Полная вычитка текстов и оффер на 1-м экране</li></ul>
+        <div class="kpi">Цель: <b>конверсия в заявку ≥ 2%</b> и понятный ответ «кто вы и как купить».</div>
+      </div>
+      <div class="phase rv" style="--c:var(--mint);--d:.25s">
+        <div class="num">3</div><h3>Реабилитация</h3><span class="dur">МЕСЯЦ+ · ≈ 40 Ч</span>
+        <ul><li>Меню-ссылки, H1–H3, alt, ЧПУ-якоря</li><li>Единый адаптив без дублей секций</li><li>ARIA для спойлеров и бургера</li><li>Title/description/OG, schema.org</li><li>Метрика и цели на заявки, A/B первого экрана</li></ul>
+        <div class="kpi">Цель: <b>органический трафик и измеримая воронка</b> вместо невидимого лендинга.</div>
+      </div>
+    </div>
+    <h2 class="rv" style="margin-top:70px;font-size:22px">Справедливости ради: что уже сделано нормально</h2>
+    <div class="good-strip rv" style="--d:.08s">
+      <span class="good-chip">Контент в HTML, не только в JS</span>
+      <span class="good-chip">CDN-ресайз картинок под размер</span>
+      <span class="good-chip">loading="lazy" на изображениях</span>
+      <span class="good-chip">Фиксированное меню</span>
+      <span class="good-chip">Слайдер без навязчивой автопрокрутки</span>
+      <span class="good-chip">Сертификаты кликабельны (увеличение)</span>
+    </div>
+    <div class="method rv" style="--d:.12s">
+      <b>МЕТОДОЛОГИЯ.</b> Аудит выполнен по предоставленному HTML-дампу тела страницы (лендинг на LPmotor, siteId 2575697). Фрагмент <b>&lt;head&gt; в дампе отсутствует</b> — title, description, OG, аналитика и фактическая скорость загрузки не оценивались и в баллы не вошли. Все цитаты и фрагменты кода приведены дословно из дампа. Оценки — экспертное мнение по видимой разметке. Юридические пункты (дисклеймеры БАД, реквизиты, оферта) — рекомендации, а не правовая экспертиза. Дата отчёта: 20 декабря 2026.
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Аудит «ОПК Урал» · взгляд покупателя · 20.12.2026</span>
+    <span>Этот отчёт сделан так, как мы советуем: ссылки — ссылки, заголовки — заголовки, alt — на месте.</span>
+    <a href="#top">Наверх ↑</a>
+  </div>
+</footer>
+
+<div id="toasts" aria-live="polite"></div>
+<noscript><div style="position:fixed;inset:auto 0 0 0;background:#FFB454;color:#241503;padding:14px;text-align:center;font-weight:800;z-index:99">Включите JavaScript, чтобы увидеть интерактивный отчёт.</div></noscript>
+
+<script>
+"use strict";
+/* ================= ДАННЫЕ АУДИТА ================= */
+const CATS={
+  conv:{label:"Конверсия",c:"#FF5D5D"},
+  trust:{label:"Доверие и право",c:"#FFB454"},
+  content:{label:"Контент",c:"#7CF5B0"},
+  seo:{label:"SEO",c:"#5CB8FF"},
+  a11y:{label:"Доступность",c:"#E879F9"},
+  tech:{label:"Техника",c:"#E8DFC8"}
+};
+const SEVS={crit:{label:"Критично",c:"#FF5D5D",o:0},high:{label:"Высокая",c:"#FFB454",o:1},med:{label:"Средняя",c:"#5CB8FF",o:2}};
+const SCORES=[
+  {k:"Конверсия",v:0,c:"#FF5D5D"},{k:"Доверие",v:2,c:"#FFB454"},{k:"Контент",v:3,c:"#7CF5B0"},
+  {k:"SEO",v:2,c:"#5CB8FF"},{k:"Доступность",v:1,c:"#E879F9"},{k:"Техника",v:4,c:"#E8DFC8"}
+];
+
+const FINDINGS=[
+{id:"f1",cat:"conv",sev:"crit",title:"Нельзя купить — и нельзя даже спросить",
+ impact:"На всём сайте нет ни телефона, ни e-mail, ни мессенджеров, ни формы заявки, ни кнопки «Купить». Покупатель, готовый платить, упирается в тупик: единственный способ связи с компанией «30+ филиалов» — никак.",
+ ev:`Поиск по всему дампу: "tel:", "mailto:", "<form", "<input", телефоны, адреса — 0 совпадений.
+Все попапы конструктора пустые:
+
+<div id="popup_list"></div>
+<div class="wind hidden popover-form" id="formPopover" tabindex="-1"></div>
+
+Единственная внешняя ссылка сайта — реклама конструктора:
+<a title="Конструктор сайтов и Landing page" href="https://lpmotor.ru?p=...">Работает на <span class="lined">LPmotor</span></a>`,
+ fix:"Телефон и WhatsApp/Telegram в шапке, форма заявки у каждого товара и услуги, полные контакты в футере. Это минимум, без которого сайт не бизнес-инструмент, а картинка."},
+{id:"f2",cat:"conv",sev:"crit",title:"Ни одной цены на 9 групп товаров",
+ impact:"Паста Orecare, прокладки Anion-Relax, очиститель овощей, пылесос ZENOSYS, «БИО-АНИОН», косметика, спальные принадлежности, ВМК, бытовая химия — везде только рекламные буллиты. Узнать стоимость невозможно; сравнивать не с чем; решение о покупке не принимается.",
+ ev:`Типичное «описание товара» — спойлер без цены, объёма и артикула:
+
+<h4 class="b-spoiler__title">Зубная паста Orecare с экстрактами китайских целебных трав</h4>
+...
+• Не содержит фтор
+• Рекомендована людям с чувствительной эмалью зубов
+• Прекрасно подойдет для семейного использования ...`,
+ fix:"Прайс или каталог с ценами («от N ₽»), объёмом, составом и кнопкой заказа. Если цена по запросу — так и написать и дать кнопку запроса."},
+{id:"f3",cat:"trust",sev:"crit",title:"Медицинские обещания без доказательств и дисклеймеров",
+ impact:"Прокладки «оказывают профилактику заболеваний органов малого таза», диагностика по ладони «абсолютно точна», очиститель раскладывает пестициды «до 97,1%» — без единой ссылки на исследования. ВМК названы БАД, но обязательного «не является лекарственным средством» и предупреждения о противопоказаниях нет. Для покупателя это манипуляция, для компании — риск по ст. 25 ФЗ «О рекламе».",
+ ev:`«Уникальная вставка Озон и Анион обладает лечебным эффектом, нормализует микрофлору и оказывает профилактику заболеваний органов малого таза»
+
+«Данный метод абсолютно точен и безопасен, проверен и рекомендован государственной программой "Здоровое питание - здоровье нации"»
+
+«...разложение пестицидов до 97,1%, деградация гормонов до 87%, бактериальная деградация до 99,9%» — источник цифр не указан.`,
+ fix:"Убрать недоказуемые лечебные заявления, добавить дисклеймер БАД и «имеются противопоказания, необходима консультация специалиста», проценты — только со ссылкой на протокол испытаний."},
+{id:"f4",cat:"trust",sev:"crit",title:"Компания-призрак: нет реквизитов и адресов",
+ impact:"Ни ИНН, ни ОГРН, ни юридического адреса, ни лицензий — при том что сайт предлагает «диагностику организма» и оздоровительные туры. Заявленные «более 30 филиалов» не подтверждены ни списком, ни картой. Проверить продавца перед оплатой невозможно.",
+ ev:`Всё, что сайт говорит о себе:
+
+«Компания была основана в городе Пермь в 2009 году. За 14 лет развития мы открыли более 30 филиалов на территории России и 2 филиала за рубежом.»
+
+Ни списка филиалов, ни карты, ни реквизитов в разметке нет. Футер содержит только логотип, меню и бейдж LPmotor.`,
+ fix:"Реквизиты и юр. адрес в футере, страница «Филиалы» с картой и контактами каждого, документы на медицинскую деятельность — если услуги медицинские."},
+{id:"f5",cat:"seo",sev:"high",title:"Меню — не ссылки: div с onclick",
+ impact:"Пункты «О КОМПАНИИ / ТОВАРЫ / УСЛУГИ / КАРЬЕРА» — это div'ы. Их нельзя открыть в новой вкладке, по ним нельзя перейти с клавиатуры, поисковик не видит внутренних ссылок. Навигация сайта недоступна и людям, и роботам.",
+ ev:`<div class="m-button m-button-UfVhfdN gs-fonts--142" act="sectionScroll"
+     onclick="return msJsWrapper(event,'db65e1d493eb4bff83dbfb2020271f5d','sectionScroll');"
+     data-page-link="">
+  <div class="m-button__text m-button__text-UfVhfdN">
+    <span class="ms-active-string">О КОМПАНИИ</span>
+  </div>
+</div>`,
+ fix:"Заменить на <a href='#about'>…</a> со smooth-scroll. Ссылки должны быть ссылками — это база и SEO, и доступности."},
+{id:"f6",cat:"a11y",sev:"high",title:"У 100% изображений пустой alt — включая сертификаты",
+ impact:"Каждый <img> в дампе имеет alt=\"\" и title=\"\". Скринридер не озвучит ни логотип, ни товары, ни сертификаты — единственные доказательства качества. Поисковики по картинкам сайт тоже не найдут.",
+ ev:`Логотип в шапке:
+<img src="//m-files.cdn1.cc/lpfile/5/f/f/5ff4d7a7...f.png" title="" alt="" loading="lazy">
+
+Сертификат качества:
+<img src="//m-files.cdnvideo.ru/lpfile/b/a/e/baeddfda...f.png?38728014" title="" alt="" loading="lazy">
+
+Так — у каждого изображения в дампе.`,
+ fix:"Осмысленные alt: «Сертификат ISO 9001:2015 компании …», «Пылесос ZENOSYS с УФ-лампой, белый». Декоративным — aria-hidden."},
+{id:"f7",cat:"seo",sev:"high",title:"Заголовки разделов — жирные span'ы, H1 отсутствует",
+ impact:"«Наши товары», «Наши услуги», «Сертификаты», «Корпоративная культура» набраны <b>/<span> внутри div.blk_text. В теле страницы нет H1, а иерархия прыгает с H2 на H4 спойлеров. Поисковик не понимает структуру и тему страницы.",
+ ev:`<div class="blk-data clearfix gs-fonts--4" data-gs-fonts="4">
+  <span style="color: rgba(249,249,249,1);">Наши товары</span>
+</div>
+
+Единственные настоящие заголовки:
+<h2 class="m-header gs-fonts--4">ОПК Урал - это...</h2>   (дважды)
+<h4 class="b-spoiler__title gs-fonts--5">Зубная паста Orecare...</h4>`,
+ fix:"H1 с оффером на первом экране, H2 — разделы, H3 — товары и услуги. Текст оставить, теги заменить."},
+{id:"f8",cat:"a11y",sev:"high",title:"Товары спрятаны в спойлеры, недоступные с клавиатуры",
+ impact:"Описания всех товаров свернуты в аккордеоны, которые открываются только мышью: заголовок — div с onclick, без button, tabindex и aria-expanded. Пользователь клавиатуры и скринридера не получит информацию о товаре вообще.",
+ ev:`<div onclick="return msJsWrapper(event,'b88b5a7b209448c29dabe6bc030b1f15','spoilerHandler(0)');"
+     class="b-spoiler__title-wrapper b-spoiler__title-wrapper-hover">
+  <h4 class="b-spoiler__title gs-fonts--5">Зубная паста Orecare...</h4>
+  <div class="title__image-arrow"></div>
+</div>`,
+ fix:"Заголовок спойлера — <button aria-expanded aria-controls>, открытие по Enter/Space. Ключевые характеристики товара вынести из спойлера в карточку."},
+{id:"f9",cat:"tech",sev:"high",title:"Дубли секций вместо адаптива: контент и трафик ×2",
+ impact:"«ОПК Урал — это…» и «Сертификаты» существуют в двух копиях (для ПК и мобильных), меню — тоже в двух экземплярах, каждая картинка — в версиях --pc и --mob. Это дублированный контент для поисковика, раздутый DOM и риск двойной загрузки изображений.",
+ ev:`Две секции с одинаковым H2 и одинаковым списком:
+<div ... data-tpl-id="321" id="d525b873df9147da9f5560f5f8f97e1e">…ОПК Урал - это…</div>
+<div ... data-tpl-id="323" id="3f03c148da09418baa1efd9ef2eee421">…ОПК Урал - это…</div>
+
+Каждое изображение продублировано:
+<div class="m-image m-image--mob">…</div>
+<div class="m-image m-image--pc">…</div>`,
+ fix:"Один адаптивный блок вместо двух копий, <picture>/srcset вместо пар изображений. Меньше веса — быстрее загрузка на мобильном трафике."},
+{id:"f10",cat:"trust",sev:"high",title:"Сертификаты нельзя проверить, часть ссылок устарела",
+ impact:"Сертификаты — просто картинки без номеров и ссылок на реестры. «ISO-22000:2005» — отменённая редакция (действует ISO 22000:2018). «Сертификат FDA» вводит в заблуждение: FDA не выдаёт сертификаты одобрения продукции, это регистрация предприятия. «Институт питания РАМН» — РАМН упразднена ещё в 2013 году.",
+ ev:`«♦ Международные сертификаты качества ISO 9001:2015 и ISO-22000:2005
+♦ Сертификат FDA (Управление по контролю за пищевыми продуктами и препаратами США)
+♦ Сертификат GMP …♦ Сертификат HACCP …»
+
+«...под наблюдением сертифицированного специалиста института питания РАМН»`,
+ fix:"Номера и даты сертификатов, ссылки на реестры, актуальные редакции стандартов, корректные названия организаций (ФИЦ питания и биотехнологии), честная формулировка про FDA-регистрацию."},
+{id:"f11",cat:"trust",sev:"high",title:"Отзывы без дат и источников — с опасными медицинскими сюжетами",
+ impact:"Четыре анонимных по сути отзыва: «диагностика по ладони выявила проблемы с сердцем», «−4,4 кг за 3 дня детокса». Без дат, без ссылок на оригиналы, без подтверждения. Для сомневающегося покупателя это выглядит как заказной текст, а сюжеты про диагностику по ладони подрывают доверие к медицине вообще.",
+ ev:`«...специалист уверенно заявил, что есть проблемы с сердцем... выяснилось, что у меня повышенный гемоглабин...» — Юлия Макаричева
+
+«Потеряла 4,4кг., 7см в талии и 7 см в бедрах.» — Наталия Авагина
+
+Даты, источники, ссылки на оригиналы отзывов в разметке отсутствуют.`,
+ fix:"Даты и площадки отзывов, ссылки/скриншоты оригиналов, убрать истории о «диагностике» и лечебных результатах — оставить сервис и впечатления."},
+{id:"f12",cat:"conv",sev:"high",title:"Карьера без вакансий, условий и анкеты",
+ impact:"Похоже, рекрутинг — главная цель сайта. Но пять ролей описаны одной строкой, без зарплаты, формата занятости и требований, а «приглашаем ознакомиться» не ведёт ни к какой форме. Даже целевая аудитория сайта не может откликнуться.",
+ ev:`«Приглашаем вас ознакомиться с нашим подходом к развитию и понять, почему мы с гордостью рассматриваем кандидатов без опыта…»
+
+Роли: Менеджер → Помощник руководителя → Руководитель отдела → Руководитель регионального развития → Руководитель филиальной сети.
+Формы отклика, e-mail HR, условий — в разметке нет.`,
+ fix:"Карточки вакансий: доход, занятость, город, требования + анкета отклика (имя, телефон, город). Раскрыть модель заработка честно."},
+{id:"f13",cat:"content",sev:"high",title:"Сайт не объясняет, кто вы, что продаёте и как купить",
+ impact:"Первый экран — абстрактная миссия про «гармоничное международное сообщество». Товары, услуги и рекрутинг перемешаны; сетевая модель (генеральный партнёр TS Group, «филиальная сеть») прямо не раскрыта. Покупатель не понимает: это магазин, клиника или вербовка в партнёры.",
+ ev:`Первый контентный экран целиком:
+«ОПК Урал - это...
+• Предоставление потребителям всего мира высококачественной продукции
+• Возможность получения образования
+• Повышение качества жизни
+• Строительство гармоничного международного сообщества»
+
+Ни оффера, ни CTA, ни слова о том, как совершить покупку.`,
+ fix:"Первый экран: кто вы → что продаёте → кому → как купить (кнопка). Отдельная страница «Как стать партнёром» — отдельно от розницы."},
+{id:"f14",cat:"content",sev:"med",title:"Текст устарел и не вычитан: «14 лет», 10 опечаток, обрывы фраз",
+ impact:"«За 14 лет развития» при основании в 2009-м — сайту не обновляли цифры минимум 3 года. «Кррошки», «пастельное бельё», «гемоглабин», «белвй» — в разделе про здоровье. Буллит «• Не повреждает» обрывается на полуслове. Мелочи, которые убивают ощущение качества.",
+ ev:`«За 14 лет развития мы открыли более 30 филиалов…»  (2009 + 14 = 2023; сейчас 2026)
+
+«…справляется с пылью в пастельном белье… а также с кррошками печенья»
+«3 декоративных цвета (белвй, синий и зеленый)»
+«• Не повреждает» — далее буллит обрывается.`,
+ fix:"Полная вычитка (см. раздел «Опечатки»), год основания считать от текущей даты, дописать оборванные фразы."},
+{id:"f15",cat:"seo",sev:"med",title:"GUID-якоря и три одинаковых «Подробнее»",
+ impact:"Адреса разделов — нечитаемые хэши вроде #190c5172881348f0898ed83c84198738: такой ссылкой неловко делиться и невозможно понять, куда она ведёт. Три кнопки «Подробнее» без контекста не говорят, что раскроется дальше.",
+ ev:`<a class="btn-new block-content gs-fonts--6" act="anchor"
+   href="#190c5172881348f0898ed83c84198738" data-action-name="anchor">Подробнее</a>
+<a … href="#3ed6605a3b2843fbbcfa0f703c604914">Подробнее</a>
+<a … href="#70c3efcdeeae4a90b0597d4677a48f0a">Подробнее</a>`,
+ fix:"Человеческие якоря (#tovary, #uslugi, #karera) и подписи по действию: «Смотреть товары», «Все услуги», «Вакансии»."},
+{id:"f16",cat:"tech",sev:"med",title:"Дублирующиеся id — невалидный HTML",
+ impact:"id=\"Capa_1\" повторяется в десятках inline-SVG, id колонок и слотов дублируются по всей странице. Дубли id ломают якоря, ARIA-связи и скрипты — и это просто невалидная разметка, которую по-разному чинят браузеры.",
+ ev:`Повторяются, в частности:
+id="Capa_1"            — во многих SVG-иконках
+id="Layer_1"           — в меню, алертах
+id="m-columns__column--0" — в каждом блоке колонок
+id="1d5bd1c386034d7eaa72c03e0dc3bc4a" — дважды
+id="a0efe931ced043e49db22a7e18cb4955" — дважды`,
+ fix:"Уникальные id или отказ от id там, где хватает классов. Проверить валидатором W3C."},
+{id:"f17",cat:"tech",sev:"med",title:"Сдвиги макета: картинки без размеров, логотип с lazy",
+ impact:"Ни у одного <img> нет width/height — при загрузке страница «прыгает» (CLS), кнопки уезжают из-под пальца. Логотип в шапке грузится с loading=\"lazy\", хотя виден сразу — первый экран собирается позже, чем мог бы.",
+ ev:`<img src="//m-files.cdn1.cc/lpfile/5/f/f/5ff4d7a7.../-/resize/138/-/resize/1920/f.png"
+     title="" alt="" loading="lazy">   ← логотип фиксированной шапки
+
+Ни у одного img в дампе нет атрибутов width/height или aspect-ratio.`,
+ fix:"width/height (или aspect-ratio) всем изображениям, логотипу — loading=\"eager\" и fetchpriority=\"high\"."},
+{id:"f18",cat:"tech",sev:"med",title:"Секции на абсолютном позиционировании",
+ impact:"Ключевые блоки («Наши товары», «Услуги», карьерные ступени) собраны из абсолютно позиционированных элементов (is_absolute / blk-in-abs). При увеличении шрифта, узких экранах и длинных текстах такие блоки наезжают друг на друга — типовая болезнь конструкторских лендингов.",
+ ev:`<div class="blk_section block-content bg_type_color is_absolute" id="190c5172881348f0898ed83c84198738">
+  …
+  <div class="blk blk_ms blk-in-abs skip-adapt" …>…</div>
+  <div class="blk blk_ms blk-in-abs skip-adapt" …>…</div>`,
+ fix:"Потоковая сетка (grid/flex) вместо координат. Проверить сайт при зуме 200% и на 320px — это также требование доступности."},
+{id:"f19",cat:"trust",sev:"med",title:"Нет юридических страниц для дистанционной продажи",
+ impact:"Политики конфиденциальности, оферты, условий доставки, оплаты и возврата нет. Как только появится форма заказа, без этих страниц продажа физлицам станет и юридически рискованной, и пугающей для покупателя.",
+ ev:`В футере и по всему дампу отсутствуют ссылки на:
+политику конфиденциальности · оферту · доставку/оплату · возврат · согласие на обработку данных.
+Футер: логотип + 4 пункта меню + «Работает на LPmotor».`,
+ fix:"Пакет документов для дистанционной торговли + чекбокс согласия в будущих формах (152-ФЗ)."},
+{id:"f20",cat:"content",sev:"med",title:"Товары без карточек: состав, объём, страна, инструкция",
+ impact:"У товаров нет ни объёма, ни состава, ни страны производства, ни способа применения, ни фото именно этого товара — только общие категорийные картинки. Купить средство гигиены или БАД вслепую нормальный человек не может.",
+ ev:`Всё описание пылесоса ZENOSYS:
+«…3 декоративных цвета (белвй, синий и зеленый)
+• Нераздражающий ультрафиолетовый свет
+• Автоматическая мощная щетка с роторным двигателем
+• Многочисленные фильтры, блокирующие частицы пыли»
+
+Модель, мощность, цена, гарантия, фото товара — отсутствуют.`,
+ fix:"Карточка товара: фото, цена, объём/модель, состав, страна, применение, документы, кнопка заказа."}
+];
+
+const JOURNEY=[
+{t:"Узнать цену товара",q:"«Сколько стоит паста Orecare или пылесос ZENOSYS?»",
+ found:"Открывает «Товары», раскрывает спойлер — и находит только рекламные буллиты. <b>Цен, объёмов и артикулов нет ни у одного из 9 товарных направлений.</b> Сравнить, посчитать бюджет, решить — невозможно.",
+ ev:`Спойлер «Пылесос ZENOSYS с УФ-лампой»:
+«…Благодаря УФ-лампе, подавляет размножение клопов…»
+• Уникальный дизайн для поддержания максимального вакуумирования
+• 3 декоративных цвета (белвй, синий и зеленый)
+— цены и модели нет.`,
+ verdict:"НЕВОЗМОЖНО",part:false,
+ need:"Цена или «от N ₽» у каждого товара, объём/модель, кнопка «Узнать наличие» с формой."},
+{t:"Заказать или купить",q:"«Хочу заказать очиститель воздуха. Где кнопка?»",
+ found:"Ищет «Купить», «Заказать», корзину, форму — <b>ничего нет</b>. Все попапы конструктора пустые, кнопки «Подробнее» ведут на другие секции того же лендинга. Покупка на сайте физически не предусмотрена.",
+ ev:`<div id="popup_list"></div>
+<div class="wind hidden popover-form" id="formPopover" tabindex="-1"></div>
+
+Единственные CTA в товарах/услугах:
+<a act="anchor" href="#190c5172881348f0898ed83c84198738">Подробнее</a>`,
+ verdict:"НЕВОЗМОЖНО",part:false,
+ need:"Кнопка «Заказать» → форма (имя, телефон, товар) → подтверждение. Позже — корзина и оплата."},
+{t:"Задать вопрос / связаться",q:"«Есть ли противопоказания? Можно ли ребёнку? Куда звонить?»",
+ found:"Ни телефона, ни e-mail, ни мессенджеров, ни формы обратной связи, ни соцсетей. <b>Единственная внешняя ссылка всего сайта — реклама конструктора LPmotor в футере.</b>",
+ ev:`Футер целиком:
+<a title="Конструктор сайтов и Landing page"
+   href="https://lpmotor.ru?p=vvvvvvvv-9hm3&utm_source=customer-site…">
+   Работает на <span class="lined">LPmotor</span>
+</a>
+tel:, mailto:, мессенджеры — 0 совпадений по дампу.`,
+ verdict:"НЕВОЗМОЖНО",part:false,
+ need:"Телефон кликабельный в шапке, WhatsApp/Telegram, e-mail, форма вопроса — ответ в течение дня."},
+{t:"Найти ближайший филиал",q:"«Вы пишете про 30 филиалов. Где мой?»",
+ found:"Цифра «более 30 филиалов на территории России и 2 за рубежом» есть. <b>Списка, городов, адресов, карты, часов работы — нет.</b> Покупатель не может ни приехать, ни позвонить в конкретный филиал.",
+ ev:`«Компания была основана в городе Пермь в 2009 году.
+За 14 лет развития мы открыли более 30 филиалов
+на территории России и 2 филиала за рубежом.»
+
+Других упоминаний филиалов с адресами в разметке нет.`,
+ verdict:"НЕВОЗМОЖНО",part:false,
+ need:"Страница «Филиалы»: города, адреса, телефоны, карта, режим работы."},
+{t:"Проверить компанию и товар",q:"«Кто продавец? Настоящие ли сертификаты? Что за “институт питания РАМН”?»",
+ found:"Частично: картинки сертификатов кликабельны и увеличиваются. Но <b>без номеров, дат и ссылок на реестры</b>; реквизитов продавца нет; «ISO-22000:2005» — отменённая редакция, «сертификат FDA» — некорректная формулировка, а РАМН упразднена в 2013 году. Проверить нечего.",
+ ev:`«♦ Международные сертификаты качества ISO 9001:2015 и ISO-22000:2005
+♦ Сертификат FDA (Управление по контролю за пищевыми продуктами и препаратами США)»
+
+<img src="//m-files.cdnvideo.ru/lpfile/b/a/e/baeddfda…f.png" title="" alt="" loading="lazy">
+— номер, дата, орган выдачи не указаны текстом.`,
+ verdict:"НЕ УБЕДИТЬ",part:true,
+ need:"Реквизиты (ИНН/ОГРН), номера сертификатов со ссылками на реестры, актуальные названия организаций и стандартов."},
+{t:"Записаться на DETOX-тур",q:"«Когда ближайший тур, сколько стоит, что входит, кто сопровождает?»",
+ found:"Красивое описание трёхдневного выезда с диетой, йогой и сауной. <b>Ни дат, ни цены, ни места, ни программы по дням, ни кнопки записи.</b> Медицинских предупреждений и противопоказаний — тоже нет.",
+ ev:`«Наши DETOX-туры представляют собой трёхдневные выездные мероприятия… соблюдение диеты, увеличение потребления воды, использование трав и биодобавок…»
+
+«…под наблюдением сертифицированного специалиста института питания РАМН…»
+Даты / цена / локация / форма записи — отсутствуют.`,
+ verdict:"НЕВОЗМОЖНО",part:false,
+ need:"Афиша туров: даты, место, цена, программа, ведущий с подтверждаемой квалификацией, противопоказания, кнопка «Записаться»."}
+];
+
+const TYPOS=[
+{bad:"Оганизация DETOX-туров",good:"Организация DETOX-туров",ctx:"блок «Оздоровительные услуги»",kind:"опечатка"},
+{bad:"в пастельном белье",good:"в постельном белье",ctx:"описание пылесоса ZENOSYS",kind:"опечатка"},
+{bad:"с кррошками печенья",good:"с крошками печенья",ctx:"описание пылесоса ZENOSYS",kind:"опечатка"},
+{bad:"(белвй, синий и зеленый)",good:"(белый, синий и зелёный)",ctx:"цвета пылесоса ZENOSYS",kind:"опечатка"},
+{bad:"повышенный гемоглабин",good:"повышенный гемоглобин",ctx:"отзыв Юлии Макаричевой",kind:"опечатка"},
+{bad:"очень большаянагрузка",good:"очень большая нагрузка",ctx:"отзыв Юлии Макаричевой",kind:"склейка слов"},
+{bad:"множество варианов",good:"множество вариантов",ctx:"блок «Система обучения»",kind:"опечатка"},
+{bad:"дыхательной,эндокринной",good:"дыхательной, эндокринной",ctx:"аккупунктурная диагностика",kind:"пунктуация"},
+{bad:"За 14 лет развития",good:"За 17 лет развития (2009–2026)",ctx:"блок «О компании»",kind:"устарело"},
+{bad:"• Не повреждает",good:"• Не повреждает поверхность",ctx:"средство для чистки унитаза — обрыв фразы",kind:"обрыв"}
+];
+
+const PLAN=[
+{g:"Продажа",c:"#FF5D5D",items:[
+ {id:"p1",label:"Цены или прайс-лист на все товары",p:"P1",h:4},
+ {id:"p2",label:"Каталог: карточки товаров (фото, состав, объём, страна)",p:"P1",h:24},
+ {id:"p3",label:"Кнопка «Заказать» + форма заявки у товаров и услуг",p:"P1",h:6},
+ {id:"p4",label:"Корзина и онлайн-оплата",p:"P2",h:40},
+ {id:"p5",label:"Условия доставки, оплаты и возврата",p:"P1",h:3}]},
+{g:"Связь",c:"#7CF5B0",items:[
+ {id:"p6",label:"Кликабельный телефон в шапке и футере",p:"P1",h:1},
+ {id:"p7",label:"Кнопки WhatsApp / Telegram",p:"P1",h:2},
+ {id:"p8",label:"E-mail и адрес головного офиса",p:"P1",h:1},
+ {id:"p9",label:"Список филиалов + карта с контактами",p:"P1",h:8},
+ {id:"p10",label:"Форма обратной связи («задать вопрос»)",p:"P1",h:4}]},
+{g:"Доверие и право",c:"#FFB454",items:[
+ {id:"p11",label:"Реквизиты: ИНН, ОГРН, юр. адрес",p:"P1",h:1},
+ {id:"p12",label:"Дисклеймер «БАД — не лекарство» + противопоказания",p:"P1",h:2},
+ {id:"p13",label:"Убрать недоказуемые медицинские обещания",p:"P1",h:6},
+ {id:"p14",label:"Сертификаты: номера, даты, ссылки на реестры",p:"P1",h:4},
+ {id:"p15",label:"Отзывы с датами и ссылками на источники",p:"P2",h:4},
+ {id:"p16",label:"Политика конфиденциальности + оферта",p:"P1",h:4},
+ {id:"p17",label:"Актуализировать: РАМН → ФИЦ питания, ISO 22000:2018, формулировку FDA",p:"P1",h:3}]},
+{g:"Контент",c:"#5CB8FF",items:[
+ {id:"p18",label:"Первый экран: кто вы, что продаёте, как купить",p:"P1",h:4},
+ {id:"p19",label:"Вычитка: 10 опечаток, «14 лет», обрывы фраз",p:"P1",h:3},
+ {id:"p20",label:"Честно раскрыть модель продаж (розница / партнёрство)",p:"P2",h:3},
+ {id:"p21",label:"Вакансии: доход, занятость, требования + анкета отклика",p:"P2",h:8},
+ {id:"p22",label:"DETOX-туры: программа, даты, цена, запись",p:"P1",h:6}]},
+{g:"Техника и SEO",c:"#E879F9",items:[
+ {id:"p23",label:"Меню — ссылки <a href>, человекочитаемые якоря",p:"P2",h:3},
+ {id:"p24",label:"Осмысленные alt у всех изображений",p:"P2",h:3},
+ {id:"p25",label:"H1–H3: семантическая иерархия заголовков",p:"P2",h:3},
+ {id:"p26",label:"Убрать дубли секций, единый адаптив, picture/srcset",p:"P2",h:16},
+ {id:"p27",label:"width/height картинок, логотип без lazy",p:"P3",h:2},
+ {id:"p28",label:"ARIA и клавиатура: спойлеры, бургер, фокус",p:"P3",h:5},
+ {id:"p29",label:"Title, description, OG, schema.org Organization",p:"P2",h:4},
+ {id:"p30",label:"Аналитика + цели на заявки и клики по кнопкам",p:"P2",h:3}]}
+];
+const ALL_PLAN=PLAN.flatMap(g=>g.items.map(i=>({...i,g:g.g})));
+const P1_TOTAL=ALL_PLAN.filter(i=>i.p==="P1").length;
+
+/* ================= УТИЛИТЫ ================= */
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function toast(msg){const t=document.createElement("div");t.className="toast";t.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>'+esc(msg);$("#toasts").appendChild(t);setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),320)},2600);}
+function download(name,text){const b=new Blob([text],{type:"text/markdown;charset=utf-8"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+function copyText(txt){
+  const done=()=>toast("Фрагмент кода скопирован");
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback());}
+  else fallback();
+  function fallback(){const ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){toast("Не удалось скопировать");}ta.remove();}
+}
+
+/* ================= ВЕРДИКТ: бары и радар ================= */
+(function(){
+  $("#bars").innerHTML=SCORES.map(s=>`<div class="bar-row" style="--c:${s.c}"><span class="nm">${s.k}</span><div class="bar-track"><div class="bar-fill" style="--w:${s.v*10}%"></div></div><span class="vl">${s.v}/10</span></div>`).join("");
+  const svg=$("#radar"),cx=170,cy=158,R=104,n=SCORES.length;
+  const pt=(i,r)=>{const a=(Math.PI*2*i/n)-Math.PI/2;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r];};
+  let g="";
+  [2.5,5,7.5,10].forEach(v=>{const p=SCORES.map((_,i)=>pt(i,R*v/10).join(",")).join(" ");g+=`<polygon points="${p}" fill="none" stroke="rgba(124,245,176,${v===10?.22:.09})" stroke-width="1"/>`;});
+  SCORES.forEach((s,i)=>{const[x,y]=pt(i,R);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(124,245,176,.1)"/>`;});
+  const norm=SCORES.map((_,i)=>pt(i,R*.8).join(",")).join(" ");
+  g+=`<polygon points="${norm}" fill="rgba(190,207,191,.04)" stroke="#BECFBF" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="5 5"/>`;
+  g+=`<polygon id="radarPoly" points="${SCORES.map(()=>cx+","+cy).join(" ")}" fill="rgba(124,245,176,.16)" stroke="#7CF5B0" stroke-width="2" style="filter:drop-shadow(0 0 8px rgba(124,245,176,.5))"/>`;
+  SCORES.forEach((s,i)=>{
+    const[lx,ly]=pt(i,R+26);const a=(Math.PI*2*i/n)-Math.PI/2;const cos=Math.cos(a),sin=Math.sin(a);
+    const anch=cos>.35?"start":cos<-.35?"end":"middle";const dy=sin>.5?12:sin<-.5?-4:4;
+    g+=`<text x="${lx}" y="${ly+dy}" text-anchor="${anch}" font-family="JetBrains Mono,monospace" font-size="11" fill="${s.c}" font-weight="700">${s.k}</text>`;
+    g+=`<text x="${lx}" y="${ly+dy+13}" text-anchor="${anch}" font-family="JetBrains Mono,monospace" font-size="10" fill="#9DB8A6">${s.v}/10</text>`;
+    g+=`<circle id="rd${i}" cx="${cx}" cy="${cy}" r="4" fill="${s.c}" style="filter:drop-shadow(0 0 5px ${s.c})"/>`;
+  });
+  svg.innerHTML=g;
+  function draw(t){
+    const poly=$("#radarPoly");if(!poly)return;
+    const pts=SCORES.map((s,i)=>pt(i,R*(s.v/10)*t));
+    poly.setAttribute("points",pts.map(p=>p.join(",")).join(" "));
+    SCORES.forEach((s,i)=>{const d=$("#rd"+i);if(d){d.setAttribute("cx",pts[i][0]);d.setAttribute("cy",pts[i][1]);}});
+  }
+  function animate(){
+    if(RM){draw(1);$("#bars").classList.add("on");return;}
+    const t0=performance.now(),D=1100;
+    (function step(now){const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);draw(e);if(k<1)requestAnimationFrame(step);})(t0);
+    $("#bars").classList.add("on");
+  }
+  if("IntersectionObserver" in window){
+    const io=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){animate();io.disconnect();}})},{threshold:.3});
+    io.observe(svg);
+  }else{animate();}
+})();
+
+/* ================= ПУТЬ ПОКУПАТЕЛЯ ================= */
+let jActive=0;
+function jRenderList(){
+  $("#jList").innerHTML=JOURNEY.map((j,i)=>`<button class="j-item${i===jActive?" act":""}" type="button" role="tab" aria-selected="${i===jActive}" data-j="${i}"><span class="n">0${i+1}</span>${esc(j.t)}<span class="st${j.part?" part":""}" aria-hidden="true">${j.part?"~":"✕"}</span></button>`).join("");
+}
+function jRenderDetail(){
+  const j=JOURNEY[jActive];
+  $("#jDetail").innerHTML=`
+    <div class="j-stamp">TASK 0${jActive+1}/06<br>STATUS: ${j.part?"PARTIAL":"BLOCKED"}</div>
+    <div class="j-step">ЗАДАЧА ${jActive+1} ИЗ 6 · ${esc(j.t.toUpperCase())}</div>
+    <div class="j-q">${esc(j.q)}</div>
+    <p class="j-found">${j.found}</p>
+    <div class="ev-wrap" style="--sev:${j.part?"var(--amber)":"var(--red)"}">
+      <div class="ev-top"><span>ЧТО ВИДИТ ПОКУПАТЕЛЬ · ИЗ КОДА</span><button class="copy-btn" type="button" data-copy="j:${jActive}">копировать</button></div>
+      <pre><code>${esc(j.ev)}</code></pre>
+    </div>
+    <div class="j-verdict${j.part?" part":""}">${j.verdict}</div>
+    <div class="j-need"><b>Как должно быть:</b> ${esc(j.need)}</div>
+    <div class="j-nav">
+      <button class="btn sm btn-ghost" type="button" data-jnav="-1" ${jActive===0?"disabled style='opacity:.4;pointer-events:none'":""}>← Предыдущая</button>
+      <button class="btn sm" type="button" data-jnav="1" ${jActive===JOURNEY.length-1?"disabled style='opacity:.4;pointer-events:none'":""}>Следующая задача →</button>
+    </div>`;
+}
+$("#journey").addEventListener("click",e=>{
+  const it=e.target.closest("[data-j]");
+  if(it){jActive=+it.dataset.j;jRenderList();jRenderDetail();return;}
+  const nv=e.target.closest("[data-jnav]");
+  if(nv){jActive=Math.max(0,Math.min(JOURNEY.length-1,jActive+ +nv.dataset.jnav));jRenderList();jRenderDetail();return;}
+  const cp=e.target.closest("[data-copy]");
+  if(cp){const[kind,id]=cp.dataset.copy.split(":");copyText(kind==="j"?JOURNEY[+id].ev:FINDINGS.find(f=>f.id===id).ev);}
+});
+jRenderList();jRenderDetail();
+
+/* ================= НАХОДКИ ================= */
+const fState={cat:"all",q:"",sort:"sev"};
+const fOpen=new Set();
+function fCard(f){
+  const sev=SEVS[f.sev],cat=CATS[f.cat],open=fOpen.has(f.id);
+  return `<article class="f-card${open?" open":""}" style="--sev:${sev.c}" data-fid="${f.id}">
+    <button class="f-head" type="button" aria-expanded="${open}">
+      <span class="f-sev">${sev.label}</span>
+      <span class="f-cat" style="--c:${cat.c}">${cat.label}</span>
+      <h3>${esc(f.title)}</h3>
+      <svg class="f-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <p class="f-impact">${esc(f.impact)}</p>
+    <div class="acc"><div class="acc-in"><div class="acc-pad">
+      <div class="ev-wrap" style="--sev:${sev.c}">
+        <div class="ev-top"><span>ДОКАЗАТЕЛЬСТВО ИЗ КОДА</span><button class="copy-btn" type="button" data-copy="f:${f.id}">копировать</button></div>
+        <pre><code>${esc(f.ev)}</code></pre>
+      </div>
+      <div class="f-fix"><b>→ Как исправить:</b> ${esc(f.fix)}</div>
+    </div></div></div>
+  </article>`;
+}
+function fRender(){
+  const q=fState.q.trim().toLowerCase();
+  let list=FINDINGS.filter(f=>(fState.cat==="all"||f.cat===fState.cat)&&(!q||(f.title+" "+f.impact+" "+f.ev+" "+f.fix).toLowerCase().includes(q)));
+  if(fState.sort==="sev")list.sort((a,b)=>SEVS[a.sev].o-SEVS[b.sev].o);
+  else if(fState.sort==="soft")list.sort((a,b)=>SEVS[b.sev].o-SEVS[a.sev].o);
+  else list.sort((a,b)=>a.cat.localeCompare(b.cat)||SEVS[a.sev].o-SEVS[b.sev].o);
+  $("#fCount").textContent=`Показано ${list.length} из ${FINDINGS.length} · критичных: ${FINDINGS.filter(f=>f.sev==="crit").length}`;
+  $("#fList").innerHTML=list.length?list.map(fCard).join(""):`<div class="empty"><p style="margin-bottom:14px">Ничего не нашлось по этому запросу.</p><button class="btn sm btn-ghost" type="button" data-freset>Сбросить фильтры</button></div>`;
+}
+(function(){
+  const counts={all:FINDINGS.length};FINDINGS.forEach(f=>counts[f.cat]=(counts[f.cat]||0)+1);
+  let html=`<button class="chip act" type="button" data-cat="all">Все <small>${counts.all}</small></button>`;
+  for(const k in CATS)html+=`<button class="chip" type="button" data-cat="${k}" style="--c:${CATS[k].c}"><i></i>${CATS[k].label} <small>${counts[k]||0}</small></button>`;
+  $("#fChips").innerHTML=html;
+})();
+$("#fChips").addEventListener("click",e=>{const c=e.target.closest("[data-cat]");if(!c)return;fState.cat=c.dataset.cat;$$("#fChips .chip").forEach(x=>x.classList.toggle("act",x===c));fRender();});
+let fT;$("#fSearch").addEventListener("input",e=>{clearTimeout(fT);fT=setTimeout(()=>{fState.q=e.target.value;fRender();},120);});
+$("#fSort").addEventListener("change",e=>{fState.sort=e.target.value;fRender();});
+$("#fExpand").addEventListener("click",()=>{
+  const all=fOpen.size===FINDINGS.length;
+  fOpen.clear();if(!all)FINDINGS.forEach(f=>fOpen.add(f.id));
+  $("#fExpand").textContent=all?"Раскрыть все доказательства":"Свернуть все";fRender();
+});
+$("#fList").addEventListener("click",e=>{
+  if(e.target.closest("[data-freset]")){fState.cat="all";fState.q="";$("#fSearch").value="";$$("#fChips .chip").forEach(x=>x.classList.toggle("act",x.dataset.cat==="all"));fRender();return;}
+  const cp=e.target.closest("[data-copy]");
+  if(cp){copyText(FINDINGS.find(f=>f.id===cp.dataset.copy.split(":")[1]).ev);return;}
+  const hd=e.target.closest(".f-head");
+  if(hd){const card=hd.closest(".f-card"),id=card.dataset.fid;const open=!card.classList.contains("open");card.classList.toggle("open",open);hd.setAttribute("aria-expanded",open);open?fOpen.add(id):fOpen.delete(id);}
+});
+fRender();
+
+/* ================= ОПЕЧАТКИ ================= */
+const typoFixed=new Set();
+function tRender(){
+  $("#typoGrid").innerHTML=TYPOS.map((t,i)=>`<button class="typo${typoFixed.has(i)?" fixed":""}" type="button" data-typo="${i}" aria-pressed="${typoFixed.has(i)}">
+    <span class="kind">${t.kind}</span>
+    <span class="bad">«${esc(t.bad)}»</span>
+    <span class="good">«${esc(t.good)}»</span>
+    <span class="ctx">${esc(t.ctx)}</span>
+    <svg class="tick" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+  </button>`).join("");
+  $("#typoCount").textContent=typoFixed.size;
+  const all=typoFixed.size===TYPOS.length;
+  $("#typoAll").setAttribute("aria-pressed",all);
+}
+$("#typoGrid").addEventListener("click",e=>{const c=e.target.closest("[data-typo]");if(!c)return;const i=+c.dataset.typo;typoFixed.has(i)?typoFixed.delete(i):typoFixed.add(i);tRender();});
+$("#typoAll").addEventListener("click",()=>{const all=typoFixed.size===TYPOS.length;typoFixed.clear();if(!all)TYPOS.forEach((_,i)=>typoFixed.add(i));tRender();if(!all)toast("Все 10 правок применены — так должен выглядеть текст");});
+tRender();
+
+/* ================= ПЛАН ================= */
+const selected=new Set(ALL_PLAN.filter(i=>i.p==="P1").map(i=>i.id));
+function pRenderGroups(){
+  $("#pGroups").innerHTML=PLAN.map(g=>`<div class="p-group" style="--c:${g.c}"><h3>${g.g}</h3><div class="p-items">${g.items.map(i=>`
+    <label class="p-item"><input type="checkbox" data-plan="${i.id}" ${selected.has(i.id)?"checked":""}>
+      <span class="box" aria-hidden="true">✓</span>
+      <span class="lb">${esc(i.label)}</span>
+      <span class="p-tag ${i.p}">${i.p}</span>
+      <span class="p-h">≈${i.h} ч</span>
+    </label>`).join("")}</div></div>`).join("");
+}
+function pSummary(){
+  const items=ALL_PLAN.filter(i=>selected.has(i.id));
+  const h=items.reduce((s,i)=>s+i.h,0),p1=items.filter(i=>i.p==="P1").length;
+  $("#psCount").textContent=items.length;
+  $("#psP1").textContent=p1+" / "+P1_TOTAL;
+  $("#psHours").textContent="≈ "+h+" ч";
+  const d=Math.ceil(h/8);
+  $("#psDays").textContent=h?("≈ "+d+" "+(d%10===1&&d%100!==11?"день":(d%10>=2&&d%10<=4&&(d%100<12||d%100>14)?"дня":"дней"))):"0 дней";
+  const cov=Math.round(p1/P1_TOTAL*100);
+  $("#psCover").style.width=cov+"%";$("#psCoverTxt").textContent=cov+"%";
+}
+$("#pGroups").addEventListener("change",e=>{const c=e.target.closest("[data-plan]");if(!c)return;c.checked?selected.add(c.dataset.plan):selected.delete(c.dataset.plan);pSummary();});
+$("#psMin").addEventListener("click",()=>{selected.clear();ALL_PLAN.filter(i=>i.p==="P1").forEach(i=>selected.add(i.id));pRenderGroups();pSummary();toast("Выбран минимум запуска: только критичное (P1)");});
+$("#psAll").addEventListener("click",()=>{ALL_PLAN.forEach(i=>selected.add(i.id));pRenderGroups();pSummary();toast("Выбраны все 30 позиций");});
+$("#psReset").addEventListener("click",()=>{selected.clear();pRenderGroups();pSummary();});
+$("#psExport").addEventListener("click",()=>{
+  const items=ALL_PLAN.filter(i=>selected.has(i.id));
+  if(!items.length){toast("Сначала отметьте хотя бы одну позицию");return;}
+  const h=items.reduce((s,i)=>s+i.h,0);
+  let md=`# План доработки сайта «ОПК Урал»\n_Составлен из аудит-отчёта · 20.12.2026_\n\n**Позиций:** ${items.length} · **Трудозатраты:** ≈${h} ч · **Срок:** ≈${Math.ceil(h/8)} раб. дней (1 специалист)\n\n`;
+  PLAN.forEach(g=>{const gi=g.items.filter(i=>selected.has(i.id));if(!gi.length)return;md+=`## ${g.g}\n`;gi.forEach(i=>{md+=`- [ ] ${i.label} — ${i.p}, ≈${i.h} ч\n`;});md+="\n";});
+  md+=`---\nПриоритеты: P1 — блокирует продажи/доверие · P2 — рост и качество · P3 — гигиена.\n`;
+  download("opk-ural-plan.md",md);toast("План сохранён: opk-ural-plan.md");
+});
+pRenderGroups();pSummary();
+
+/* ================= ПОЛНЫЙ ОТЧЁТ ================= */
+function fullReport(){
+  let md=`# Аудит сайта «ОПК Урал» — взгляд покупателя\n_По HTML-дампу лендинга (LPmotor, siteId 2575697) · 20 декабря 2026_\n\n`;
+  md+=`## Вердикт\nИндекс покупательской пригодности: **20/100**. Сайт — презентация для рекрутинга, а не продающий инструмент: 0 цен, 0 каналов связи, 0 форм. Из 6 задач покупателя не выполняется ни одна полностью.\n\nОценки (0–10):\n`;
+  SCORES.forEach(s=>md+=`- ${s.k}: ${s.v}/10\n`);
+  md+=`\n## Путь покупателя (0 из 6)\n`;
+  JOURNEY.forEach((j,i)=>md+=`${i+1}. **${j.t}** — ${j.verdict}. Нужно: ${j.need}\n`);
+  md+=`\n## Находки (${FINDINGS.length})\n`;
+  ["crit","high","med"].forEach(sv=>{const g=FINDINGS.filter(f=>f.sev===sv);md+=`\n### ${SEVS[sv].label} (${g.length})\n`;g.forEach(f=>{md+=`\n**${f.title}** [${CATS[f.cat].label}]\n- Для покупателя: ${f.impact}\n- Исправить: ${f.fix}\n`;});});
+  md+=`\n## Опечатки и устаревший текст (${TYPOS.length})\n`;
+  TYPOS.forEach(t=>md+=`- «${t.bad}» → «${t.good}» (${t.ctx})\n`);
+  md+=`\n## Чего не хватает — рекомендуемый минимум (P1)\n`;
+  ALL_PLAN.filter(i=>i.p==="P1").forEach(i=>md+=`- [ ] ${i.label} (≈${i.h} ч)\n`);
+  md+=`\n## Что уже нормально\nКонтент в HTML; CDN-ресайз изображений; lazy loading; фиксированное меню; слайдер без автопрокрутки; кликабельные сертификаты.\n\n---\nМетодология: статический анализ тела страницы; <head> в дампе отсутствовал (мета-теги и аналитика не оценивались). Юридические пункты — рекомендации, не правовая экспертиза.\n`;
+  return md;
+}
+$("#dlReport").addEventListener("click",()=>{download("opk-ural-audit.md",fullReport());toast("Отчёт сохранён: opk-ural-audit.md");});
+$("#dlReportM").addEventListener("click",()=>{download("opk-ural-audit.md",fullReport());toast("Отчёт сохранён: opk-ural-audit.md");closeMenu();});
+
+/* ================= НАВИГАЦИЯ / СКРОЛЛ ================= */
+const burger=$("#burger"),mpanel=$("#mpanel");
+function closeMenu(){mpanel.classList.remove("open");burger.setAttribute("aria-expanded","false");burger.setAttribute("aria-label","Открыть меню");}
+burger.addEventListener("click",()=>{const o=!mpanel.classList.contains("open");mpanel.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Закрыть меню":"Открыть меню");});
+mpanel.addEventListener("click",e=>{if(e.target.closest("a"))closeMenu();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
+
+const spyLinks=$$("[data-spy]");
+function setSpy(id){spyLinks.forEach(a=>a.classList.toggle("act",a.dataset.spy===id));}
+if("IntersectionObserver" in window){
+  const spy=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting)setSpy(e.target.id);})},{rootMargin:"-38% 0px -55% 0px"});
+  ["verdict","journey","findings","typos","plan","roadmap"].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el);});
+}
+let ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+    const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    $("#progress").style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
+    if(!RM){const w=$("#auroraWrap");if(w)w.style.transform=`translateY(${h.scrollTop*0.05}px)`;}
+    ticking=false;
+  });
+}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* ================= ПОЯВЛЕНИЕ / СЧЁТЧИКИ ================= */
+function countUp(el){
+  const target=+el.dataset.count;
+  if(RM){el.textContent=target;return;}
+  const t0=performance.now(),D=1200;
+  (function step(now){const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);el.textContent=Math.round(target*e);if(k<1)requestAnimationFrame(step);})(t0);
+}
+if("IntersectionObserver" in window){
+  const ro=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");ro.unobserve(e.target);}})},{threshold:.14});
+  $$(".rv").forEach(el=>ro.observe(el));
+  const co=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){countUp(e.target);co.unobserve(e.target);}})},{threshold:.5});
+  $$("[data-count]").forEach(el=>co.observe(el));
+  const ring=$("#scoreRing");
+  const rio=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){ring.classList.add("on");rio.disconnect();}})},{threshold:.4});
+  rio.observe(ring);
+}else{
+  $$(".rv").forEach(el=>el.classList.add("on"));
+  $$("[data-count]").forEach(el=>el.textContent=el.dataset.count);
+  $("#scoreRing").classList.add("on");$("#bars").classList.add("on");
+}
+
+/* ================= ЛЁГКИЙ ТИЛТ КАРТЫ ================= */
+(function(){
+  const card=$("#diagCard");
+  if(RM||!window.matchMedia("(pointer:fine)").matches||!card)return;
+  card.addEventListener("pointermove",e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(900px) rotateY(${x*4}deg) rotateX(${-y*4}deg)`;
+  });
+  card.addEventListener("pointerleave",()=>{card.style.transform="";});
+})();
+</script>
+</body>
+</html>
